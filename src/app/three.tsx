@@ -57,13 +57,87 @@ function Tree() {
 
 function House() {
   return (
-    <group position={[3, 0, 0]}>
-      <mesh position={[0, 0, 0]}>
-        <meshStandardMaterial color="#d5921e" />
-        <boxGeometry args={[2, 3, 3.5]} />
+    <group position={[2.8, 0, 0]}>
+      {/* 1. 土台 */}
+      <mesh position={[0, 0.1, 0]}>
+        <boxGeometry args={[2.2, 0.2, 2.6]} />
+        <meshStandardMaterial color="#64748b" roughness={0.8} />
       </mesh>
+
+      {/* 2. 家の本体（壁） */}
+      <mesh position={[0, 0.95, 0]}>
+        <boxGeometry args={[2.0, 1.5, 2.4]} />
+        <meshStandardMaterial color="#f8fafc" roughness={0.6} />
+      </mesh>
+
+      {/* 3. 三角屋根（三角柱を横倒しにして配置） */}
+      <mesh position={[0, 2.2, 0]} rotation={[Math.PI / 2, Math.PI / 4, 0]}>
+        <cylinderGeometry args={[1.55, 1.55, 2.6, 4]} />
+        <meshStandardMaterial color="#b91c1c" roughness={0.5} />
+      </mesh>
+
+      {/* 4. 煙突 */}
+      <group position={[0.6, 2.35, -0.5]}>
+        <mesh position={[0, 0, 0]}>
+          <boxGeometry args={[0.32, 0.7, 0.32]} />
+          <meshStandardMaterial color="#7f1d1d" roughness={0.7} />
+        </mesh>
+        <mesh position={[0, 0.38, 0]}>
+          <boxGeometry args={[0.4, 0.08, 0.4]} />
+          <meshStandardMaterial color="#475569" />
+        </mesh>
+      </group>
+
+      {/* 5. 玄関ドア（正面: +Z側） */}
+      <group position={[0, 0.7, 1.21]}>
+        {/* ドア枠 */}
+        <mesh position={[0, 0, 0]}>
+          <boxGeometry args={[0.64, 1.05, 0.04]} />
+          <meshStandardMaterial color="#451a03" />
+        </mesh>
+        {/* ドア本体 */}
+        <mesh position={[0, -0.02, 0.02]}>
+          <boxGeometry args={[0.54, 0.98, 0.04]} />
+          <meshStandardMaterial color="#92400e" />
+        </mesh>
+        {/* ドアノブ */}
+        <mesh position={[0.18, -0.05, 0.06]}>
+          <sphereGeometry args={[0.035, 16, 16]} />
+          <meshStandardMaterial color="#fbbf24" metalness={0.8} roughness={0.2} />
+        </mesh>
+      </group>
+
+      {/* 6. 正面の窓（2つ） */}
+      {[-0.62, 0.62].map((xPos, i) => (
+        <group key={`front-win-${i}`} position={[xPos, 1.0, 1.21]}>
+          {/* 窓枠 */}
+          <mesh>
+            <boxGeometry args={[0.42, 0.48, 0.04]} />
+            <meshStandardMaterial color="#334155" />
+          </mesh>
+          {/* ガラス（発光表現で温かみを追加） */}
+          <mesh position={[0, 0, 0.015]}>
+            <boxGeometry args={[0.34, 0.4, 0.03]} />
+            <meshStandardMaterial color="#fef08a" emissive="#f59e0b" emissiveIntensity={0.35} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* 7. 側面の窓（左壁: -X側 / 右壁: +X側） */}
+      {[-1.01, 1.01].map((xPos, i) => (
+        <group key={`side-win-${i}`} position={[xPos, 1.0, 0]} rotation={[0, Math.PI / 2, 0]}>
+          <mesh>
+            <boxGeometry args={[0.7, 0.48, 0.04]} />
+            <meshStandardMaterial color="#334155" />
+          </mesh>
+          <mesh position={[0, 0, 0.015]}>
+            <boxGeometry args={[0.62, 0.4, 0.03]} />
+            <meshStandardMaterial color="#fef08a" emissive="#f59e0b" emissiveIntensity={0.35} />
+          </mesh>
+        </group>
+      ))}
     </group>
-  )
+  );
 }
 export default function Three() {
   return (
